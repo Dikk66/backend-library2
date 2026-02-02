@@ -1,39 +1,24 @@
 import { Injectable, UnauthorizedException } from '@nestjs/common';
+import { JwtService } from '@nestjs/jwt';
 
 @Injectable()
 export class AuthService {
-  // sementara hardcode (sesuai modul)
-  private readonly users = [
-    {
-      id: 1,
-      username: 'admin',
-      password: 'admin123',
-      role: 'ADMIN',
-    },
-    {
-      id: 2,
-      username: 'user',
-      password: 'user123',
-      role: 'USER',
-    },
-  ];
+  constructor(private readonly jwtService: JwtService) {}
 
+  // LOGIN SERVICE
   login(username: string, password: string) {
-    const user = this.users.find(
-      (u) => u.username === username && u.password === password,
-    );
-
-    if (!user) {
+    // 🔴 contoh user dummy (nanti ganti DB)
+    if (username !== 'admin' || password !== 'admin123') {
       throw new UnauthorizedException('Username atau password salah');
     }
 
+    const payload = {
+      username,
+      role: 'ADMIN',
+    };
+
     return {
-      message: 'Login berhasil',
-      user: {
-        id: user.id,
-        username: user.username,
-        role: user.role,
-      },
+      access_token: this.jwtService.sign(payload),
     };
   }
 }

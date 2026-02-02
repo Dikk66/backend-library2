@@ -10,14 +10,14 @@ async function bootstrap() {
 
   const config = new DocumentBuilder()
     .setTitle('Library API')
-    .setDescription('API Sistem Perpustakaan')
+    .setDescription('API Perpustakaan')
     .setVersion('1.0')
-    .addBearerAuth()
     .build();
 
   const document = SwaggerModule.createDocument(app, config);
   SwaggerModule.setup('api', app, document);
 
-  await app.listen(3000);
+  const port = process.env.PORT || 3000;
+  await app.listen(port);
 }
 bootstrap();

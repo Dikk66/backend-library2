@@ -19,7 +19,18 @@ model Book {
   author String
   year   Int
 
+  borrows Borrow[]  
   loans  Loan[]
+}
+
+model Borrow {
+  id         Int      @id @default(autoincrement())
+  bookId     Int
+  userId     Int
+  borrowDate DateTime @default(now())
+  returnDate DateTime?
+
+  book Book @relation(fields: [bookId], references: [id])
 }
 
 model Member {
